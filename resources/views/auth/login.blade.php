@@ -83,7 +83,8 @@
             margin-bottom: 6px;
         }
 
-        .form-control {
+        .form-control,
+        .form-select {
             border: 1px solid #cbd5e1;
             padding: 10px 14px;
             border-radius: 8px;
@@ -91,7 +92,8 @@
             transition: all 0.15s;
         }
 
-        .form-control:focus {
+        .form-control:focus,
+        .form-select:focus {
             border-color: var(--nu-blue);
             box-shadow: 0 0 0 3px rgba(35, 45, 101, 0.12);
         }
@@ -145,17 +147,33 @@
                 </div>
             @endif
 
-            <form method="POST" action="{{ route('login') }}">
+            <div class="mb-3">
+                <label for="quickAccountSelect" class="form-label">Quick Account Login</label>
+                <select id="quickAccountSelect" class="form-select">
+                    <option value="">-- Select staff account to auto-login --</option>
+                    <option value="admin@sdao.nu-laguna.edu.ph">SDAO Admin (admin@sdao.nu-laguna.edu.ph)</option>
+                    <option value="maria@sdao.nu-laguna.edu.ph">Maria Santos (maria@sdao.nu-laguna.edu.ph)</option>
+                    <option value="juan@sdao.nu-laguna.edu.ph">Juan Reyes (juan@sdao.nu-laguna.edu.ph)</option>
+                </select>
+            </div>
+
+            <div class="d-flex align-items-center my-3">
+                <hr class="flex-grow-1 m-0" style="border-color: #e2e8f0;">
+                <span class="px-2 text-muted" style="font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.5px;">or enter credentials</span>
+                <hr class="flex-grow-1 m-0" style="border-color: #e2e8f0;">
+            </div>
+
+            <form method="POST" action="{{ route('login') }}" id="loginForm">
                 @csrf
 
                 <div class="mb-3">
                     <label class="form-label">Email Address</label>
-                    <input type="email" name="email" class="form-control" placeholder="admin@sdao.nu-laguna.edu.ph" value="{{ old('email') }}" required autofocus>
+                    <input type="email" name="email" id="loginEmail" class="form-control" placeholder="admin@sdao.nu-laguna.edu.ph" value="{{ old('email') }}" required autofocus>
                 </div>
 
                 <div class="mb-3">
                     <label class="form-label">Password</label>
-                    <input type="password" name="password" class="form-control" placeholder="••••••••" required>
+                    <input type="password" name="password" id="loginPassword" class="form-control" placeholder="••••••••" required>
                 </div>
 
                 <div class="d-flex justify-content-between align-items-center mb-4">
@@ -167,7 +185,7 @@
                     </div>
                 </div>
 
-                <button type="submit" class="btn btn-submit">
+                <button type="submit" id="loginSubmitBtn" class="btn btn-submit">
                     <i class="fas fa-sign-in-alt me-2"></i> Log In to SDAOne
                 </button>
             </form>
@@ -176,5 +194,29 @@
 
     <!-- Bootstrap 5 JS -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        (function () {
+            const select = document.getElementById('quickAccountSelect');
+            const emailInput = document.getElementById('loginEmail');
+            const passwordInput = document.getElementById('loginPassword');
+            const loginForm = document.getElementById('loginForm');
+            const submitBtn = document.getElementById('loginSubmitBtn');
+
+            if (!select || !emailInput || !passwordInput || !loginForm) return;
+
+            select.addEventListener('change', function () {
+                const email = this.value;
+                if (!email) return;
+
+                emailInput.value = email;
+                passwordInput.value = 'password';
+                if (submitBtn) {
+                    submitBtn.disabled = true;
+                    submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i> Signing in...';
+                }
+                loginForm.submit();
+            });
+        })();
+    </script>
 </body>
 </html>

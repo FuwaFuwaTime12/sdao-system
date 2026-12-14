@@ -15,6 +15,10 @@ class AuthenticationTest extends TestCase
         $response = $this->get('/login');
 
         $response->assertStatus(200);
+        $response->assertSee('quickAccountSelect', false);
+        $response->assertSee('admin@sdao.nu-laguna.edu.ph', false);
+        $response->assertSee('maria@sdao.nu-laguna.edu.ph', false);
+        $response->assertSee('juan@sdao.nu-laguna.edu.ph', false);
     }
 
     public function test_users_can_authenticate_using_the_login_screen(): void
