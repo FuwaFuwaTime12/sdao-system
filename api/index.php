@@ -28,6 +28,7 @@ if ($isVercel && $dbHost === '') {
 
     if (! file_exists($targetSqlite) && file_exists($sourceSqlite)) {
         @copy($sourceSqlite, $targetSqlite);
+        @chmod($targetSqlite, 0666);
     }
 
     putenv('DB_CONNECTION=sqlite');
